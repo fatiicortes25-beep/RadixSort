@@ -1,3 +1,6 @@
+import java.nio.file.Files;
+import java.util.List;
+
 public class RadixSort {
 
     // Obtiene el mayor número del arreglo
@@ -12,6 +15,8 @@ public class RadixSort {
     }
 
     // Realiza el conteo por dígito
+
+    List<String> lineas = Files.readAllLines(archivoEntrada);
     
         // Contar ocurrencias
         for (int i = 0; i < n; i++) {
@@ -20,9 +25,7 @@ public class RadixSort {
         }
 
         // Transformar conteo para obtener posiciones
-        for (int i = 1; i < 10; i++) {
-            conteo[i] += conteo[i - 1];
-        }
+        
 
         // Construir arreglo ordenado
         for (int i = n - 1; i >= 0; i--) {
